@@ -167,6 +167,7 @@ const A: Record<string, (b: O, ip: string) => Promise<unknown>> = {
     const w = nor(txt(b.u, 100)).replace(/\s+/g, "."), cfg = await uno("catalogo", "config") || {}, g: O[] = (cfg.personal || []).filter((p: O) => p.act && !p.del);
     let x = g.filter((p) => nor(usu(p)) === w || (p.email && nor(p.email) === w)); if (!x.length) x = g.filter((p) => pal(p.n) === w); if (x.length > 1) throw new Er("Hay varias personas con ese nombre. Usa nombre.apellido.", 403);
     await freno("u:" + (x[0]?.id || w), 6);
+    if (x[0] && !(await sql`select 1 from adelitas.claves where p=${x[0].id}`).length) throw new Er("Esta cuenta todavía no tiene contraseña. Se crea con el enlace de acceso que te han enviado.", 403);
     const ok = await vale(x[0]?.id || "", b.c); if (!x[0] || !ok) throw new Er("Usuario o contraseña incorrectos.", 403);
     const niv = nivDe(cfg, x[0]); if (!cabe(b.app, x[0], niv)) throw new Er(b.app === "panel" ? "En el panel solo entran gerentes, supervisión y dirección." : "Tu cuenta solo usa la app FORMACIÓN.", 403);
     await limpia("u:" + x[0].id); return sesion(x[0].id, b.app);

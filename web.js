@@ -40,5 +40,6 @@ const va=async()=>{const t=/^#alta=([0-9a-f]{20,100})$/.exec(location.hash)?.[1]
  if(APP!=='formacion'&&(!s||s.q!==yo||Date.now()-s.t>(c.perfil.bloq||15)*6e4))return fuera('Por seguridad, entra otra vez.');
  ls.s('ses',JSON.stringify({q:yo,h:'web',t:Date.now()}));const l=ls.g('local');if(p.loc.length===1)ls.s('local',p.loc[0]);else if(APP==='panel'||!p.loc.includes(l))ls.s('local','');
  llega(r,1);WEB.dentro=1;document.body.classList.remove('fuera');mira=setTimeout(vuelta,WEB.cada||15000);const j=document.createElement('script');j.src='../app.js?v='+(window.VERS||'');document.body.append(j)};
+addEventListener('hashchange',()=>{if(/^#alta=/.test(location.hash))location.reload()});
 va();
 }
