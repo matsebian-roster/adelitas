@@ -1,0 +1,1 @@
+{"name": "Panel Las Adelitas", "short_name": "Panel", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#b80d4a", "icons": [{"src": "icono.png", "sizes": "512x512", "type": "image/png"}]}

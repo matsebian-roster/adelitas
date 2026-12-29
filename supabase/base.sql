@@ -1,0 +1,17 @@
+create schema if not exists adelitas;
+revoke all on schema adelitas from public, anon, authenticated;
+create sequence if not exists adelitas.v_seq;
+create table if not exists adelitas.docs(c text not null,id text not null,d jsonb,v bigint not null default nextval('adelitas.v_seq'),t timestamptz not null default now(),p text,primary key(c,id));
+create index if not exists docs_v on adelitas.docs(v);
+create index if not exists docs_fecha on adelitas.docs((d->'fecha')) where c='realizaciones';
+create table if not exists adelitas.claves(p text primary key,s text not null,h text not null,t timestamptz not null default now());
+create table if not exists adelitas.sesiones(h text primary key,p text not null,app text not null check(app in('panel','appcc','formacion')),exp timestamptz not null,t timestamptz not null default now());
+create index if not exists sesiones_p on adelitas.sesiones(p);
+create table if not exists adelitas.invitaciones(h text primary key,p text not null,app text not null,exp timestamptz not null,por text,t timestamptz not null default now());
+create table if not exists adelitas.intentos(k text not null,t timestamptz not null default now());
+create index if not exists intentos_k on adelitas.intentos(k,t);
+create table if not exists adelitas.registro(id bigint generated always as identity primary key,t timestamptz not null default now(),p text,app text,c text,doc text,op text);
+create table if not exists adelitas.llaves(h text primary key,exp timestamptz not null);
+alter table adelitas.docs enable row level security;alter table adelitas.claves enable row level security;alter table adelitas.sesiones enable row level security;alter table adelitas.invitaciones enable row level security;alter table adelitas.intentos enable row level security;alter table adelitas.registro enable row level security;alter table adelitas.llaves enable row level security;
+revoke all on all tables in schema adelitas from public, anon, authenticated;
+insert into storage.buckets(id,name,public,file_size_limit) values('adelitas','adelitas',false,20971520) on conflict(id) do nothing;

@@ -1,0 +1,1 @@
+{"name": "APPCC Las Adelitas", "short_name": "APPCC", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#b80d4a", "icons": [{"src": "icono.png", "sizes": "512x512", "type": "image/png"}]}
